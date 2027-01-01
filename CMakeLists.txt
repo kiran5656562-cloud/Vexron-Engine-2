@@ -12,6 +12,7 @@ add_executable(vexron-engine
     src/movegen.cpp
     src/evaluation.cpp
     src/search.cpp
+    src/selftest.cpp
 )
 
 target_include_directories(vexron-engine PRIVATE include)
