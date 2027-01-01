@@ -3,8 +3,14 @@
 #include <limits>
 namespace vexron {
 namespace {
-constexpr int INF=1000000,MATE=900000;
-int negamax(const Position&p,int depth,int alpha,int beta,int ply){if(depth<=0)return evaluateMaterial(p);auto moves=legalMoves(p);if(moves.empty())return inCheck(p,p.whiteToMove)?-MATE+ply:0;int best=-INF;for(const auto&m:moves){Position q=p;makeMove(q,m);int score=-negamax(q,depth-1,-beta,-alpha,ply+1);best=std::max(best,score);alpha=std::max(alpha,score);if(alpha>=beta)break;}return best;}
+int score(const Position&p){int v=evaluateMaterial(p);return p.whiteToMove?v:-v;}
+int negamax(const Position&p,int depth,int alpha,int beta,int ply){
+ auto moves=legalMoves(p);if(moves.empty())return inCheck(p,p.whiteToMove)?-30000+ply:0;
+ if(depth<=0)return score(p);
+ int best=-31000;
+ for(const auto&m:moves){Position q=p;makeMove(q,m);int v=-negamax(q,depth-1,-beta,-alpha,ply+1);best=std::max(best,v);alpha=std::max(alpha,v);if(alpha>=beta)break;}
+ return best;
 }
-Move findBestMove(const Position&p,int depth){auto moves=legalMoves(p);if(moves.empty())return {};Move best=moves.front();int alpha=-INF;for(const auto&m:moves){Position q=p;makeMove(q,m);int score=-negamax(q,depth-1,-INF,-alpha,1);if(score>alpha){alpha=score;best=m;}}return best;}
+}
+Move searchBestMove(const Position&p,int depth,int&nodes){nodes=0;auto moves=legalMoves(p);if(moves.empty())return {};Move best=moves.front();int bestScore=-31000,alpha=-31000;for(const auto&m:moves){Position q=p;makeMove(q,m);++nodes;int v=-negamax(q,std::max(0,depth-1),-31000,-alpha,1);if(v>bestScore){bestScore=v;best=m;}alpha=std::max(alpha,v);}return best;}
 }
