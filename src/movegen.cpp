@@ -1,6 +1,7 @@
 #include "engine.h"
 #include <algorithm>
 #include <cctype>
+#include <cstdlib>
 #include <cmath>
 namespace vexron {
 namespace {
