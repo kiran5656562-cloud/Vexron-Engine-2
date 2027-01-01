@@ -3,7 +3,7 @@
 #include <limits>
 namespace vexron {
 namespace {
-int score(const Position&p){int v=evaluateMaterial(p);return p.whiteToMove?v:-v;}
+int score(const Position&p){return evaluateMaterial(p);}
 int negamax(const Position&p,int depth,int alpha,int beta,int ply){
  auto moves=legalMoves(p);if(moves.empty())return inCheck(p,p.whiteToMove)?-30000+ply:0;
  if(depth<=0)return score(p);
