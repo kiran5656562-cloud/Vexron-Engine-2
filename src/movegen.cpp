@@ -18,7 +18,7 @@ void pseudo(const Position& p,std::vector<Move>& out){
    int d=white(pc)?1:-1, home=white(pc)?1:6, last=white(pc)?7:0;
    int nr=r+d;
    if(inside(f,nr)&&p.board[nr*8+f]=='.'){
-    if(nr==last){for(char q:std::string("qrbn"))add(out,s,nr*8+f,white(pc)?q:static_cast<char>(std::toupper(q)));}
+    if(nr==last){for(char q:std::string("qrbn"))add(out,s,nr*8+f,white(pc)?static_cast<char>(std::toupper(q)):q);}
     else {add(out,s,nr*8+f);if(r==home&&p.board[(r+2*d)*8+f]=='.')add(out,s,(r+2*d)*8+f);}
    }
    for(int x:{-1,1}){int nf=f+x;if(!inside(nf,nr))continue;int to=nr*8+nf;
@@ -64,7 +64,7 @@ bool makeMove(Position& p,const Move& m){
  }
  if(std::tolower(static_cast<unsigned char>(pc))=='p'&&m.to==p.enPassant&&target=='.'&&ff!=tf)p.board[m.to+(w?-8:8)]='.';
  p.board[m.to]=m.promotion?m.promotion:pc;p.board[m.from]='.';
- if(std::tolower(static_cast<unsigned char>(pc))=='k'&&std::abs(tf-ff)==2){int row=m.from/8;if(tf>ff){p.board[row*8+5]=p.board[row*8+7];p.board[row*8+7]='.';}else{p.board[row*8+3]=p.board[row*8]=p.board[row*8];p.board[row*8+3]=p.board[row*8];p.board[row*8]='.';}}
+ if(std::tolower(static_cast<unsigned char>(pc))=='k'&&std::abs(tf-ff)==2){int row=m.from/8;if(tf>ff){p.board[row*8+5]=p.board[row*8+7];p.board[row*8+7]='.';}else{p.board[row*8+3]=p.board[row*8];p.board[row*8]='.';}}
  if(pc=='K'){p.castling.erase(std::remove(p.castling.begin(),p.castling.end(),'K'),p.castling.end());p.castling.erase(std::remove(p.castling.begin(),p.castling.end(),'Q'),p.castling.end());}
  if(pc=='k'){p.castling.erase(std::remove(p.castling.begin(),p.castling.end(),'k'),p.castling.end());p.castling.erase(std::remove(p.castling.begin(),p.castling.end(),'q'),p.castling.end());}
  if(m.from==0||m.to==0)p.castling.erase(std::remove(p.castling.begin(),p.castling.end(),'Q'),p.castling.end());
